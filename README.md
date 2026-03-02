@@ -1,36 +1,61 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Jerlin Joy — Terminal Portfolio
 
-## Getting Started
+A full-stack portfolio web application with a minimal Linux terminal-style interface for Jerlin Joy, a Backend Software Engineer.
 
-First, run the development server:
+## Tech Stack
+
+- **Frontend:** Next.js, React, TypeScript, Tailwind CSS, xterm.js
+- **Backend:** Next.js API Routes (Controllers & Services Architecture)
+- **Deployment:** Docker
+
+## Features
+
+- Real interactive terminal (`xterm.js`)
+- Commands: `help`, `about`, `skills`, `experience`, `projects`, `project <name>`, `resume`, `contact`, `clear`, `whoami`, `theme`, `sudo hire jerlin`
+- Blinking cursor, command history (Up/Down arrows), tab autocomplete
+- Boot animation and ASCII art
+- Theme switcher (green, amber, white)
+
+## Local Development
+
+1. Install dependencies:
+
+    ```bash
+    npm install
+    ```
+
+2. Run the development server:
+    ```bash
+    npm run dev
+    ```
+
+Or via Node.js locally after building:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm run build
+npm start
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+3. Open `http://localhost:3000` in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Production Build
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+You can build and run using Docker:
 
-## Learn More
+\`\`\`bash
+docker build -t terminal-portfolio .
+docker run -p 3000:3000 terminal-portfolio
+\`\`\`
 
-To learn more about Next.js, take a look at the following resources:
+## GitHub Pages Deployment
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+This project is configured out-of-the-box for GitHub Pages deployment.
+A GitHub Action is included in `.github/workflows/deploy.yml` that will automatically build the Next.js static export (`out/`) and deploy it when you push to the `main` or `master` branch.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+To enable this:
 
-## Deploy on Vercel
+1. Push this code to a GitHub repository.
+2. Go to your repository **Settings** > **Pages**.
+3. Under **Source**, select **GitHub Actions**.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The application will automatically deploy!
